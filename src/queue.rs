@@ -92,15 +92,6 @@ use crate::include::{
     io_uring_get_sqe,
 };
 
-unsafe fn io_uring_prep_timeout(
-    _sqe: *mut io_uring_sqe,
-    _ts: *mut __kernel_timespec,
-    _wait_nr: u32,
-    _flags: u32,
-) {
-    // Stub
-}
-
 unsafe fn liburing_sanitize_ring(_ring: *mut io_uring) {
     // Stub - will be implemented in sanitize module
 }
