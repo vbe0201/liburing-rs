@@ -1,0 +1,29 @@
+[package]
+name = "liburing-rs"
+version = "0.1.0"
+edition = "2021"
+authors = ["Valentin B. <valentin.be@protonmail.com>"]
+description = "Pure Rust translation of liburing with exact C API preservation"
+license = "MIT"
+
+[lib]
+name = "uring"
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[dependencies]
+libc = "0.2"
+
+[build-dependencies]
+# Will be used for kernel header detection
+
+[features]
+default = []
+nolibc = []
+sanitizer = []
+docs = []
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
